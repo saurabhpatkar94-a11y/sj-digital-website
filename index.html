@@ -837,6 +837,27 @@
     .drawer-alt a { display: inline-flex; align-items: center; gap: 10px; color: var(--maroon); font-weight: 600; font-size: .95rem; overflow-wrap: anywhere; }
 
     /* ============================================================
+       WHATSAPP WIDGET
+    ============================================================ */
+    .wa-fab { position: fixed; right: 16px; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 95; width: 58px; height: 58px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: #25d366; color: #fff; box-shadow: 0 12px 28px -8px rgba(0,0,0,.6); }
+    .wa-fab svg { width: 32px; height: 32px; }
+    .wa-box { position: fixed !important; right: 16px; bottom: 90px; z-index: 110; width: min(350px, calc(100vw - 32px)); max-height: min(560px, calc(100vh - 200px)); max-height: min(560px, calc(100dvh - 200px)); display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; background: #f3eadb; color: var(--ink); box-shadow: 0 30px 70px -20px rgba(0,0,0,.8); }
+    .wa-box[hidden], body.drawer-open .wa-fab, body.drawer-open .wa-box { display: none; }
+    body.wa-open .side-tab { visibility: hidden; }
+    .wa-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #075e54; color: #fff; }
+    .wa-head img { width: 40px; height: 40px; border-radius: 50%; }
+    .wa-head b, .wa-head small { display: block; line-height: 1.3; }
+    .wa-head button { margin-left: auto; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
+    .wa-body { flex: 1 1 auto; min-height: 90px; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; font-size: .92rem; line-height: 1.45; }
+    .wa-msg { flex-shrink: 0; align-self: flex-start; max-width: 88%; background: #fff; border-radius: 4px 14px 14px 14px; padding: 10px 12px; }
+    .wa-msg.me { align-self: flex-end; background: #d9fdd3; border-radius: 14px 4px 14px 14px; }
+    .wa-msg a { display: block; margin-top: 6px; color: #075e54; font-weight: 600; text-decoration: underline; }
+    .wa-qs { flex-shrink: 0; display: flex; gap: 8px; overflow-x: auto; padding: 8px 14px; }
+    .wa-qs button { flex-shrink: 0; border: 1px solid #075e54; border-radius: 999px; background: #fff; color: #075e54; font-size: .85rem; font-weight: 600; padding: 8px 14px; min-height: 40px; cursor: pointer; }
+    .wa-go { flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px 14px 14px; min-height: 48px; border-radius: 999px; background: #075e54; color: #fff; font-weight: 600; }
+    .wa-go svg { width: 22px; height: 22px; }
+
+    /* ============================================================
        POWERED BY
     ============================================================ */
     .powered { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); text-align: center; }
@@ -1222,6 +1243,17 @@
 
 </main>
 
+<!-- WhatsApp chat widget: fixed answers, no data leaves the page until WhatsApp is opened -->
+<button class="wa-fab" id="wa-fab" type="button" aria-label="Chat with us on WhatsApp" aria-controls="wa-box" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.5.7.5 0 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-2.9.9.9-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></button>
+<section class="wa-box" id="wa-box" role="dialog" aria-labelledby="wa-title" hidden>
+  <div class="wa-head"><img src="assets/sj-app-icon-512.png" alt="" width="40" height="40" loading="lazy" /><div><b id="wa-title">SJ Digital</b><small>Automatic answers, or chat with us</small></div><button id="wa-close" type="button" aria-label="Close chat"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="wa-body" id="wa-log" aria-live="polite"><div class="wa-msg">Namaste! Pick a question for an instant answer, or message us on WhatsApp.</div></div>
+  <div class="wa-qs"><button type="button" data-wa="0">What does SJ Digital do?</button><button type="button" data-wa="1">How much does it cost?</button><button type="button" data-wa="2">Which languages?</button><button type="button" data-wa="3">Is it on iPhone?</button><button type="button" data-wa="4">How do I download it?</button><button type="button" data-wa="5">Help with my purchase</button></div>
+  <template id="wa-a0"><p>It is a jewellery calculator app with 11 gold and 5 silver calculators: gold rates, karigar orders, metal mix, gold exchange, purity, girvi, diamond and gemstone.</p><a href="#features">See the features</a><a class="wa-ask" href="https://wa.me/917774051372?text=Hi%20SJ%20Digital%2C%20I%20have%20a%20question%3A%20What%20does%20SJ%20Digital%20do%3F" target="_blank" rel="noopener">Ask on WhatsApp</a></template><template id="wa-a1"><p>₹300, paid once, for lifetime access. There is no subscription.</p><a href="#pricing">See pricing</a><a class="wa-ask" href="https://wa.me/917774051372?text=Hi%20SJ%20Digital%2C%20I%20have%20a%20question%3A%20How%20much%20does%20it%20cost%3F" target="_blank" rel="noopener">Ask on WhatsApp</a></template><template id="wa-a2"><p>SJ Digital is available in 24 Indian languages.</p><a href="#features">See the features</a><a class="wa-ask" href="https://wa.me/917774051372?text=Hi%20SJ%20Digital%2C%20I%20have%20a%20question%3A%20Which%20languages%3F" target="_blank" rel="noopener">Ask on WhatsApp</a></template><template id="wa-a3"><p>It is on Android today, through Google Play. The App Store version is coming soon.</p><a class="wa-ask" href="https://wa.me/917774051372?text=Hi%20SJ%20Digital%2C%20I%20have%20a%20question%3A%20Is%20it%20on%20iPhone%3F" target="_blank" rel="noopener">Ask on WhatsApp</a></template><template id="wa-a4"><p>Tap any Google Play button on this page, or the link below.</p><a href="https://play.google.com/store/apps/details?id=co.median.android.bnlqjyd" target="_blank" rel="noopener">Open Google Play</a><a class="wa-ask" href="https://wa.me/917774051372?text=Hi%20SJ%20Digital%2C%20I%20have%20a%20question%3A%20How%20do%20I%20download%20it%3F" target="_blank" rel="noopener">Ask on WhatsApp</a></template><template id="wa-a5"><p>Our team will help you on WhatsApp. Please keep your purchase details handy, but never share a PIN, OTP or card number.</p><a class="wa-ask" href="https://wa.me/917774051372?text=Hi%20SJ%20Digital%2C%20I%20have%20a%20question%3A%20Help%20with%20my%20purchase" target="_blank" rel="noopener">Ask on WhatsApp</a></template>
+  <a class="wa-go" href="https://wa.me/917774051372?text=Hi%20SJ%20Digital%2C%20I%20have%20a%20question%20about%20the%20app." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.5.7.5 0 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-2.9.9.9-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Chat on WhatsApp</a>
+</section>
+
+
 <!-- ============================================================
      CONTACT: side tab + slide-out drawer
 ============================================================ -->
@@ -1490,6 +1522,30 @@ document.addEventListener('DOMContentLoaded', function () {
       note.textContent = 'Your email app should open now with the message ready. If it doesn\'t, email us at sjprocalculator@gmail.com.';
       note.classList.add('sent');
     });
+  })();
+
+  /* WhatsApp widget */
+  (function () {
+    var fab = document.getElementById('wa-fab'), box = document.getElementById('wa-box'), log = document.getElementById('wa-log');
+    if (!fab || !box) return;
+    function set(open) {
+      box.hidden = !open; fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.classList.toggle('wa-open', open);
+      if (open) document.getElementById('wa-close').focus(); else fab.focus({ preventScroll: true });
+    }
+    fab.addEventListener('click', function () { set(box.hidden); });
+    document.getElementById('wa-close').addEventListener('click', function () { set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) set(false); });
+    log.addEventListener('click', function (e) { var a = e.target.closest('a[href^="#"]'); if (a) set(false); });
+    box.querySelectorAll('[data-wa]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var me = document.createElement('div'); me.className = 'wa-msg me'; me.textContent = b.textContent;
+        var re = document.createElement('div'); re.className = 'wa-msg';
+        re.appendChild(document.getElementById('wa-a' + b.dataset.wa).content.cloneNode(true));
+        log.append(me, re); log.scrollTop = me.offsetTop - log.offsetTop - 8;
+      });
+    });
+    document.querySelectorAll('a[href="#contact"]').forEach(function (a) { a.addEventListener('click', function () { if (!box.hidden) set(false); }); });
   })();
 
   /* Reveal on scroll + active nav link */
